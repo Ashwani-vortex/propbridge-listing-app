@@ -5,7 +5,8 @@ RewriteEngine On
 RewriteCond %{HTTP:Authorization} .
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-# Redirect all requests to index.html EXCEPT actual files and directories
+# Serve existing files and directories as-is (JS, CSS, images, etc.)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
+# Rewrite everything else to index.html for React Router to handle
 RewriteRule ^ index.html [QSA,L]
