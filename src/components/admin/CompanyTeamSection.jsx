@@ -222,7 +222,7 @@ const CompanyTeamSection = ({
     try {
       await impersonate(targetUser.id);
       addToast(`✅ Now acting as ${targetUser.name}`, 'success');
-      window.location.href = '/dashboard';
+      window.location.hash = '#/dashboard';
     } catch {
       setImpersonatingId(null);
     }

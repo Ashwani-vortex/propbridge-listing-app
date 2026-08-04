@@ -69,7 +69,7 @@ const ApiTestPage = () => {
             <p className="text-red-500/70 font-medium mb-8 max-w-sm">{error}</p>
             <div className="flex gap-4">
               <button 
-                onClick={() => window.location.href = '/login'}
+                onClick={() => window.location.hash = '#/login'}
                 className="px-8 py-3 bg-red-500 text-white font-bold rounded-2xl hover:bg-red-600 transition-all shadow-lg shadow-red-500/20 active:scale-95"
               >
                 Return to Login

@@ -139,7 +139,7 @@ export const useImpersonate = () => {
             
             // Invalidate the auth session so the frontend immediately pulls the impersonated metadata
             queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
-            window.location.href = '/dashboard';
+            window.location.hash = '#/dashboard';
         },
     });
 };
@@ -191,7 +191,8 @@ export const useLeaveImpersonation = () => {
             queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
             
             // Seamlessly transport the admin back to where they started the session
-            window.location.href = returnUrl;
+            // Convert absolute path to hash for HashRouter compatibility
+            window.location.hash = '#' + returnUrl;
         },
     });
 };
@@ -266,7 +267,7 @@ export const useAdminImpersonate = () => {
       useToastStore.getState().addToast('Impersonating user successfully', 'success');
       
       queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
-      window.location.href = '/dashboard';
+      window.location.hash = '#/dashboard';
     },
     onError: (error) => {
       useToastStore.getState().addToast(error.message || 'Impersonation failed', 'error');
