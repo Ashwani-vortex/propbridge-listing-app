@@ -8,6 +8,11 @@ export const API_EVENTS = {
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
+// In development, VITE_BACKEND_URL is empty so we fall back to window.location.origin
+// (Vite dev proxy handles /sanctum/* → backend). In production, it points directly
+// to the backend server (e.g., http://65.1.249.176) since there is no proxy.
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || window.location.origin;
+
 const apiClient = axios.create({
   baseURL: BASE_URL,
   timeout: 15000,
@@ -26,7 +31,7 @@ const ensureCsrf = async () => {
   
   csrfPromise = (async () => {
     try {
-      await axios.get(`${window.location.origin}/sanctum/csrf-cookie`, { withCredentials: true });
+      await axios.get(`${BACKEND_URL}/sanctum/csrf-cookie`, { withCredentials: true });
     } catch (err) {
       console.error('[API] CSRF initialization failed', err);
       csrfPromise = null; // Reset to retry on next attempt

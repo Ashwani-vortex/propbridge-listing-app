@@ -29,12 +29,19 @@ export const ProjectProvider = ({ children }) => {
     if (!silent) setLoadingProjects(true);
     try {
       const response = await fetch('/data/projects.json');
-      if (!response.ok) throw new Error('Data file not found or sync pending');
+      if (response.status === 404) {
+        // File not yet generated — not a fatal error, projects just won't be available
+        console.info('[ProjectContext] /data/projects.json not found. Run "npm run sync" to generate it.');
+        setAllProjects([]);
+        setError(null);
+        return;
+      }
+      if (!response.ok) throw new Error(`Unexpected response: ${response.status}`);
       const data = await response.json();
       setAllProjects(data.projects || []);
       setError(null);
     } catch (err) {
-      console.warn('Sync data load failed:', err.message);
+      console.warn('[ProjectContext] Failed to load project data:', err.message);
       if (!silent) setError('Unable to load project data. Please run "npm run sync"');
     } finally {
       if (!silent) setLoadingProjects(false);
